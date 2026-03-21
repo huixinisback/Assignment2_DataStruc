@@ -58,7 +58,7 @@ def generate_population(num_people=100):
     if "Heidi Kim" in pop: # The Outlier (Only shares Mechanical Engineering 0.2)
         pop["Heidi Kim"] = {"Age": 21, "University": "SIM", "Major": "Mechanical Engineering", "Company": "ABC"}
     if "Ivan Patel" in pop: # The Outlier (Only shares SIT 0.3, works at Startup-NULL)
-        pop["Ivan Patel"] = {"Age": 24, "University": "SIT", "Major": "Computer Science", "Company": "Startup"}
+        pop["Ivan Patel"] = {"Age": 24, "University": "SIT", "Major": "Data Structure", "Company": "Startup"}
 
     # PILLAR 4: NULL FILTERS (UNEMPLOYED / STARTUP)
     if "Judy Smith" in pop: # Filter A
@@ -264,7 +264,7 @@ with col2:
     st.markdown("### 🤝 Suggested Friends")
     st.caption(f"People You May Know (for {user})")
     
-    recommendations = get_recommendations(social_graph, user, katz_scores, top_n=5)
+    recommendations = get_recommendations(social_graph, user, katz_scores, top_n=10)
     
     if recommendations:
         for rank, (name, metrics) in enumerate(recommendations, 1):
